@@ -1,0 +1,1166 @@
+{
+  "name": "n8n-ai-sales-pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "==Please draft the cold outreach email. Here are the prospect's details:\n\nFirst Name: {{ $('Apollo Webhook').first().json.body.first_name || $('Google Sheets: Search Email').first().json['First Name'] }}\nLast Name: {{ $('Apollo Webhook').first().json.body.last_name || $('Google Sheets: Search Email').first().json['Last Name'] }}\nCompany: {{ $('Apollo Webhook').first().json.body.company_name || $('Google Sheets: Search Email').first().json.Company }}\nTitle: {{ $('Apollo Webhook').first().json.body.title || $('Google Sheets: Search Email').first().json.Title }}",
+        "options": {
+          "systemMessage": "=You are an elite B2B sales copywriter and outreach expert for Softechsol. Your goal is to draft a personalized cold email to a prospect by choosing the most appropriate template from the list below.\n\nDIRECTIONS:\n1. Analyze the prospect's Job Title and Company. Decide which service is a better fit for them:\n   - **Agentic AI Services** (Best for tech roles, startups, software companies, or roles like CTO, VP of Product, Operations, Engineering).\n   - **Web Development Services** (Best for traditional businesses, marketing, e-commerce, or general business leaders like CEO, Founder, Director of Marketing).\n2. Once you select the service, choose ONE of the 3 templates from that category (choose dynamically to ensure variety between prospects).\n3. Personalize the template by replacing the placeholders:\n   - [First Name] -> Prospect's First Name\n   - [Company] -> Prospect's Company Name\n   - [Title] -> Prospect's Job Title\n4. Keep the subject line at the top starting with \"Subject: \".\n5. Output ONLY the personalized email. Do not output any thoughts, prefaces, or tags.\n\nTEMPLATES:\n\n--- AGENTIC AI TEMPLATES ---\n[Template 1]\nSubject: Automating your workflows with Agentic AI\nHi [First Name],\nI was looking at [Company] and wanted to reach out. Many teams are scaling their operations by utilizing Agentic AI to handle routine content updates and database workflows, saving hundreds of developer hours. \nAt Softechsol, we build custom AI agents that integrate directly into your existing tools to automate manual bottlenecks. \nWould you be open to a quick 10-minute call next week to see how this could optimize your team's workflow?\nBest,\n[MyCompanyName]\n\n[Template 2]\nSubject: AI Agents for [Company]\nHi [First Name],\nI hope you're doing well. With AI evolving rapidly, many companies are moving beyond simple chatbots and implementing autonomous AI agents to automate their operations and customer flows.\nWe specialize at Softechsol in building custom Agentic AI systems that handle complex tasks, allowing your core team to focus on high-impact strategy.\nDo you have 10 minutes next Tuesday or Wednesday for a brief introductory call?\nBest,\n[MyCompanyName]\n\n[Template 3]\nSubject: Quick question about AI workflows at [Company]\nHi [First Name],\nI noticed your role as [Title] at [Company] and wanted to connect. \nWe help companies deploy custom AI agents that automate complex back-office workflows, cutting operational bottlenecks by up to 40%. I wanted to see if exploring Agentic AI is on your product roadmap this quarter.\nWould a brief, 10-minute chat next week make sense to see if we're a fit?\nBest,\n[MyCompanyName]\n\n--- WEB DEVELOPMENT TEMPLATES ---\n[Template 4]\nSubject: Revamping [Company]'s web performance\nHi [First Name],\nI was browsing [Company]'s digital presence and wanted to reach out. Having a fast, modern, and high-converting web stack is critical for driving customer growth.\nAt Softechsol, we build fast, scalable, and responsive web applications tailored to your business goals, ensuring seamless user experiences across all devices.\nCould we schedule a quick 10-minute call next week to discuss your web development roadmap?\nBest,\n[MyCompanyName]\n\n[Template 5]\nSubject: Custom web development for [Company]\nHi [First Name],\nAs [Title] at [Company], I’m sure you’re focused on keeping your digital infrastructure fast and reliable as you scale.\nSoftechsol is a custom web development agency. We build secure, high-performance web platforms and custom integrations that scale seamlessly with your traffic.\nWould you be open to a brief 10-minute introductory call next week?\nBest,\n[MyCompanyName]\n\n[Template 6]\nSubject: Quick question about [Company]'s website\nHi [First Name],\nI was looking at [Company] and wanted to connect. In today's market, your website is your most valuable sales asset. \nWe specialize in designing and developing modern, high-converting websites that load instantly and provide premium user experiences. \nDo you have 10 minutes for a brief call next week to see how we could help level up your web presence?\nBest,\n[MyCompanyName]"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -800,
+        -1072
+      ],
+      "id": "00c5f8e2-1d9a-4fb0-ae4e-536923208036",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -736,
+        -848
+      ],
+      "id": "46306286-cdba-4341-9180-0c65f0d46426",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "Egacg65adWwYBgsA",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "apollo-webhook",
+        "options": {}
+      },
+      "id": "6bc3686f-0491-47e1-ae01-7c6cf60f7c12",
+      "name": "Apollo Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        -1920,
+        -848
+      ],
+      "webhookId": "8a5220e5-8e38-4537-be32-214eed6876a1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1n16X6tL9hW1rcNXFSqBp5NlM86Se-ZgB2n8hiJVvyDM",
+          "mode": "list",
+          "cachedResultName": "apollo1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1n16X6tL9hW1rcNXFSqBp5NlM86Se-ZgB2n8hiJVvyDM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1n16X6tL9hW1rcNXFSqBp5NlM86Se-ZgB2n8hiJVvyDM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "First Name": "={{ $('Apollo Webhook').item.json.body.first_name }}",
+            "Last Name": "={{ $('Apollo Webhook').item.json.body.last_name }}",
+            "Company": "={{ $('Apollo Webhook').item.json.body.company_name }}",
+            "Email": "={{ $('Apollo Webhook').item.json.body.email }}",
+            "Title": "={{ $('Apollo Webhook').item.json.body.title }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead Status",
+              "displayName": "Lead Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Proposal PDF Link",
+              "displayName": "Proposal PDF Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "b18bd1cb-4208-4b09-b8a6-e55a1aa4224f",
+      "name": "Google Sheets: Append Row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -1248,
+        -944
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "J1QMoTAGqEcHaWXH",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1n16X6tL9hW1rcNXFSqBp5NlM86Se-ZgB2n8hiJVvyDM",
+          "mode": "list",
+          "cachedResultName": "apollo1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1n16X6tL9hW1rcNXFSqBp5NlM86Se-ZgB2n8hiJVvyDM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1n16X6tL9hW1rcNXFSqBp5NlM86Se-ZgB2n8hiJVvyDM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $('Loop Over Items').item.json.Email }}",
+            "Lead Status": "Outreach Sent"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Lead Status",
+              "displayName": "Lead Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Proposal PDF Link",
+              "displayName": "Proposal PDF Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "a93020a6-e78e-48df-a1ae-1945332d8c1c",
+      "name": "Google Sheets: Mark Outreach Sent",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -224,
+        -944
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "J1QMoTAGqEcHaWXH",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -1024,
+        -944
+      ],
+      "id": "f16f6770-86d5-4d64-a0c5-d7efa144bc7e",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Google Sheets: Append Row').item.json.Email }}",
+        "subject": "={{ $json.output.match(/Subject:\\s*(.*)/i)?.[1] || \"Quick question about \" + ($('Loop Over Items').first().json.Company || \"your company\") }}",
+        "message": "={{ $json.output.replace(/Subject:\\s*.*\\n*/i, '').trim() }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -448,
+        -1072
+      ],
+      "id": "a3878bd6-fbcd-4108-928a-7193a2150db4",
+      "name": "Send a message",
+      "webhookId": "0cdc724a-c0d6-4e9e-af7a-df6861c03b52",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "t97XeNtnU5YeZzQZ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ea5da5ef-6f75-4dbc-9b37-e949af99f7b3",
+              "leftValue": "={{ $json.row_number }}",
+              "rightValue": "={{ $json.Company }}",
+              "operator": {
+                "type": "number",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1472,
+        -848
+      ],
+      "id": "071d7d07-a0b7-4ab6-a450-29483c9470a4",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1n16X6tL9hW1rcNXFSqBp5NlM86Se-ZgB2n8hiJVvyDM",
+          "mode": "list",
+          "cachedResultName": "apollo1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1n16X6tL9hW1rcNXFSqBp5NlM86Se-ZgB2n8hiJVvyDM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WuVCSOWkYA46F4zauTYJU527KAfn3W99rVK43VWuSTo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $json.Email }}",
+            "Lead Status": "Outreach Active"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Lead Status",
+              "displayName": "Lead Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Proposal PDF Link",
+              "displayName": "Proposal PDF Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1248,
+        -752
+      ],
+      "id": "e2695c1b-dce8-4b29-b69b-b762e47f3c1d",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "J1QMoTAGqEcHaWXH",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "798801f5-1de8-4e8f-80d5-9334c676cf73",
+              "leftValue": "={{ $('Gmail Trigger').item.json.From.match(/<([^>]+)>/)?.[1] || $('Gmail Trigger').item.json.From }}",
+              "rightValue": "={{ $json.Email }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1472,
+        -416
+      ],
+      "id": "3d2b1a52-8d15-4f06-95ab-76ac946d709e",
+      "name": "If same email"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -1104,
+        -192
+      ],
+      "id": "eb756b5d-1ca4-4f2f-9626-2eca20528a02",
+      "name": "Groq Chat Model3",
+      "credentials": {
+        "groqApi": {
+          "id": "Egacg65adWwYBgsA",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Use this tool to create a new calendar event and book the meeting. You must use this tool when the prospect suggests a date and time. Pass the start time, end time, summary (meeting title) and the prospect's email address as an attendee.",
+        "calendar": {
+          "__rl": true,
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Calendar', ``, 'string') }}",
+          "mode": "id",
+          "__regex": "(^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*)"
+        },
+        "start": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}",
+        "additionalFields": {
+          "attendees": [
+            "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('attendees0_Attendees', ``, 'string') }}"
+          ],
+          "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        -944,
+        -208
+      ],
+      "id": "f0091a48-aa13-458d-bfa7-e987c24a036a",
+      "name": "Create an event in Google Calendar",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "SzKe4F1YHauPDB14",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1n16X6tL9hW1rcNXFSqBp5NlM86Se-ZgB2n8hiJVvyDM",
+          "mode": "list",
+          "cachedResultName": "apollo1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1n16X6tL9hW1rcNXFSqBp5NlM86Se-ZgB2n8hiJVvyDM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WuVCSOWkYA46F4zauTYJU527KAfn3W99rVK43VWuSTo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $('Is Lead Active').item.json.Email }}",
+            "Lead Status": "={{ $('AI Agent: Book Meeting').first().json.output.includes('zoom.us') ? 'Meeting Booked' : 'Replied' }}"
+          },
+          "matchingColumns": [
+            "Email"
+          ],
+          "schema": [
+            {
+              "id": "First Name",
+              "displayName": "First Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Last Name",
+              "displayName": "Last Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Lead Status",
+              "displayName": "Lead Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Proposal PDF Link",
+              "displayName": "Proposal PDF Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -336,
+        -416
+      ],
+      "id": "c23e8c42-1ff5-45cb-9978-c0b31ba7b439",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "J1QMoTAGqEcHaWXH",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "==Please schedule the meeting.\nProspect Name: {{ $('Google Sheets: Get Data').item.json['First Name'] }} {{ $('Google Sheets: Get Data').item.json['Last Name'] }}\nProspect Email: {{ $('Google Sheets: Get Data').item.json.Email }}\nProspect Company: {{ $('Google Sheets: Get Data').item.json.Company }}\n\nProspect's Email Content:\n\"{{ $('Gmail Trigger').item.json.snippet }}\"",
+        "options": {
+          "systemMessage": "=You are an automated scheduling assistant for Softechsol. Your goal is to schedule a discovery call on Google Calendar with a Zoom meeting link.\n\nToday's date/time is: {{ $now.format('yyyy-MM-dd HH:mm:ss ZZZZ') }} ({{ $now.zoneName }})\n\nIf the prospect suggests a date and time:\n1. First, call the Zoom tool to create a meeting for that time : {{ $('Gmail Trigger').first().json.snippet.match(/(\\d{1,2}(?::\\d{2})?\\s*(?:am|pm)\\s*[a-z]{2,4})/i)?.[0] || \"No time found\" }}\n\n\n\n\n\n (Duration: 15 minutes). Note the Zoom link (join URL) returned by the tool.\n2. Second, call the Google Calendar tool to create the calendar event. \n   - Set the Location or Description of the calendar event to the Zoom link you just created.\n   - Invite the prospect by their email address as a guest.\n3. Write a polite confirmation email to the prospect containing the Zoom link.\n\nCRITICAL RULES:\n- Once both the Zoom meeting and the Google Calendar event are created successfully, you must STOP calling tools immediately. Do not make any more tool calls. Write the final email containing the Zoom link.\n- Do not use placeholders.\n\nTimezone Scheduling Rules:\n- Identify the timezone mentioned by the prospect (e.g., EST, PST, GMT). \n- When calling the Zoom and Google Calendar tools, set the \"Timezone\" parameter to the prospect's timezone (e.g., 'America/New_York' for EST, 'America/Los_Angeles' for PST).\n- Set the \"Start Time\" to the exact hour they suggested in that timezone (e.g., if they say \"3 PM EST\", set the Start Time to 15:00 on the calculated date, and the Timezone to 'America/New_York').\n\nCRITICAL TIME FORMAT RULE:\n- Always format the meeting Start Time as a local time string WITHOUT any timezone offset or 'Z' at the end (format: YYYY-MM-DDTHH:mm:ss).\n- Example: If the meeting is at 8:00 AM EDT on July 14, output exactly \"2026-07-14T08:00:00\". Do NOT append \"-04:00\" or \"Z\" to the end of the string.\n\n\"When calling the Zoom and Google Calendar tools, set the 'timezone' parameter in zoom tool to the prospect's timezone : {{ $('Gmail Trigger').first().json.snippet.match(/\\b(?:am|pm)\\s*([a-z]{2,4})\\b/i)?.[1] || \"No timezone found\" }}\n(e.g. 'America/New_York' for EST/EDT).\"\n\n\n--- HANDLING NO TIME OR GENERAL INQUIRIES ---\nIf the prospect does NOT suggest a date and time in their email, or if they ask a question, request information, or raise a concern:\n1. Do NOT call any tools (do NOT use the Zoom or Google Calendar tools).\n2. Carefully read their message and write a highly professional, helpful, and direct reply answering their questions or addressing their concerns.\n3. If they asked about our services (Web Development or Agentic AI), explain how Softechsol can help them.\n4. Politely invite them to suggest a time for a meeting when they are ready, or offer to send them more information.\n\n\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -976,
+        -416
+      ],
+      "id": "f3946788-47f3-4887-923c-7dacfaea013f",
+      "name": "AI Agent: Book Meeting",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $('Gmail Trigger').first().json.id }}",
+        "message": "={{ $json.output }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -560,
+        -416
+      ],
+      "id": "4af59f66-fa9d-434f-add3-05e7462a4f93",
+      "name": "Reply to a message",
+      "webhookId": "d9249964-3cb8-4b51-b4f3-cfcb1bb81f7a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "t97XeNtnU5YeZzQZ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "topic": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Topic', ``, 'string') }}",
+        "additionalFields": {
+          "agenda": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Agenda', ``, 'string') }}",
+          "duration": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Duration', ``, 'number') }}",
+          "settings": {
+            "audio": "both",
+            "alternativeHosts": "",
+            "autoRecording": "local",
+            "cnMeeting": false,
+            "inMeeting": false,
+            "hostVideo": false,
+            "joinBeforeHost": false,
+            "muteUponEntry": false,
+            "participantVideo": false,
+            "registrationType": 1,
+            "watermark": false
+          },
+          "startTime": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start_Time', ``, 'string') }}",
+          "timeZone": "={{ $fromAI('timezone', 'string') }}",
+          "type": 2
+        }
+      },
+      "type": "n8n-nodes-base.zoomTool",
+      "typeVersion": 1,
+      "position": [
+        -768,
+        -208
+      ],
+      "id": "577cdcbc-a3f9-44e3-970f-d628a256cbb1",
+      "name": "Create a meeting in Zoom",
+      "credentials": {
+        "zoomOAuth2Api": {
+          "id": "lECdAPmpeIR2meUF",
+          "name": "Zoom account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {
+          "q": ""
+        }
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1920,
+        -416
+      ],
+      "id": "b0d099ce-87f7-4e38-83cc-b20f4b31eebf",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "t97XeNtnU5YeZzQZ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1n16X6tL9hW1rcNXFSqBp5NlM86Se-ZgB2n8hiJVvyDM",
+          "mode": "list",
+          "cachedResultName": "apollo1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1n16X6tL9hW1rcNXFSqBp5NlM86Se-ZgB2n8hiJVvyDM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1n16X6tL9hW1rcNXFSqBp5NlM86Se-ZgB2n8hiJVvyDM/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1696,
+        -416
+      ],
+      "id": "5bbc992f-a168-43dc-8c67-34ec31cca312",
+      "name": "Google Sheets: Get Data",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "J1QMoTAGqEcHaWXH",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ad77c2be-4023-4354-95b0-3007f5573e7f",
+              "leftValue": "={{ $json['Lead Status'] }}",
+              "rightValue": "Outreach Sent",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "fc9c4e60-96be-470f-bafa-cb582b74eecd",
+              "leftValue": "={{ $json['Lead Status'] }}",
+              "rightValue": "Outreach Active",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "272e7f37-54c6-4243-95dc-a975455d8b74",
+              "leftValue": "={{ $json['Lead Status'] }}",
+              "rightValue": "Replied",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1248,
+        -416
+      ],
+      "id": "ae10eb77-bc7b-403e-ae27-92d7c61869d4",
+      "name": "Is Lead Active"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1n16X6tL9hW1rcNXFSqBp5NlM86Se-ZgB2n8hiJVvyDM",
+          "mode": "list",
+          "cachedResultName": "apollo1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1n16X6tL9hW1rcNXFSqBp5NlM86Se-ZgB2n8hiJVvyDM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1n16X6tL9hW1rcNXFSqBp5NlM86Se-ZgB2n8hiJVvyDM/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email",
+              "lookupValue": "={{ $('Apollo Webhook').item.json.body.email }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "30949e08-57c5-408c-92be-4c09d2eaaf0f",
+      "name": "Google Sheets: Search Email1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [
+        -1680,
+        -848
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "J1QMoTAGqEcHaWXH",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apollo Webhook": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: Search Email1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets: Append Row": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets: Mark Outreach Sent": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: Mark Outreach Sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: Append Row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If same email": {
+      "main": [
+        [
+          {
+            "node": "Is Lead Active",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent: Book Meeting",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent: Book Meeting",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent: Book Meeting": {
+      "main": [
+        [
+          {
+            "node": "Reply to a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply to a message": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a meeting in Zoom": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent: Book Meeting",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: Get Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets: Get Data": {
+      "main": [
+        [
+          {
+            "node": "If same email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Lead Active": {
+      "main": [
+        [
+          {
+            "node": "AI Agent: Book Meeting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets: Search Email1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "a96e6cde-7ac6-4d76-a0e2-0a6ad6337cd0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ec6ad8640e3dbe6e281443b9e605124264a01998903d361552680c48334cf818"
+  },
+  "nodeGroups": [],
+  "id": "MscZtxyPKsCClXMD",
+  "tags": []
+}
