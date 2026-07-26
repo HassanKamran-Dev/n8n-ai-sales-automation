@@ -1,4 +1,4 @@
-# N8N AI Sales Pipeline & Meeting Booking System
+# N8N AI Sales Automation & Meeting Booking System
 
 An automated B2B sales outreach and meeting scheduling engine built with N8N, Groq LLM, Gmail, Google Sheets, Zoom, and Google Calendar. It ingests leads from webhooks, generates hyper-personalized cold outreach emails using AI agents, and autonomously schedules Zoom calls upon prospect response.
 
