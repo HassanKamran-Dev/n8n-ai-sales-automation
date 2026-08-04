@@ -10,7 +10,7 @@ An automated B2B sales outreach and meeting scheduling engine built with N8N, Gr
 ## Tech Stack
 
 - **N8N** (Cloud or Self-Hosted) — Workflow orchestration engine
-- **Groq API (`openai/gpt-oss-120b`)** — Fast LLM powering LangChain AI Agents
+- **Groq API (`openai/gpt-oss-120b`)** — Fast LLM 
 - **Gmail API** — Email triggering, cold outreach, and reply threads
 - **Google Sheets API** — Lead tracking database and pipeline CRM
 - **Google Calendar API** — Automated meeting event creation and invitations
